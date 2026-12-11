@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local environment
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.local
+*.log
+
+# Data ekspor Instagram asli TIDAK BOLEH masuk repo.
+# Hanya fixture sintetis di tests/fixtures/ dan public/sample/ yang dilacak.
+/instagram-*/
+/meta-*/
+/exports/
+/private-data/
