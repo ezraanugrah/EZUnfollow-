@@ -111,7 +111,11 @@ export function HistoryPage() {
     following: snapshot.stats.following,
   }));
   const newestFirst = snapshots.slice().reverse();
-  const snapshotOptions = newestFirst.map((snapshot) => ({ value: snapshot.id, label: dateTime(snapshot.createdAt) }));
+  // Jumlah followers/following ikut ditampilkan agar dua impor di menit yang sama tetap bisa dibedakan.
+  const snapshotOptions = newestFirst.map((snapshot) => ({
+    value: snapshot.id,
+    label: `${dateTime(snapshot.createdAt)} · ${num(snapshot.stats.followers)} / ${num(snapshot.stats.following)}`,
+  }));
   const deletingSnapshot = snapshots.find((snapshot) => snapshot.id === deleting);
   const activityPaged = paginate(activity, activityPage, ACTIVITY_PAGE_SIZE);
 
