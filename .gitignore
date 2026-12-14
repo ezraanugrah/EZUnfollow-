@@ -33,3 +33,6 @@ playwright/.cache/
 /meta-*/
 /exports/
 /private-data/
+
+# Konfigurasi lokal Claude Code
+.claude/
