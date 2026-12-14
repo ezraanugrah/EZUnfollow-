@@ -88,6 +88,7 @@ export const id = {
     closeNotification: 'Tutup notifikasi',
     notifications: 'Notifikasi',
     clearSearch: 'Hapus pencarian',
+    newTab: 'tab baru',
   },
 
   relation: {
@@ -154,11 +155,15 @@ export const id = {
   importPage: {
     title: 'Import Data',
     subtitle: 'Masukkan file ekspor resmi Instagram. File dibaca di browser-mu dan tidak pernah diunggah.',
-    dropTitle: 'Seret file ekspor ke sini',
+    connectTitle: 'Langkah 1 · Minta datamu di Instagram',
+    connectBody:
+      'Login-nya di Instagram, bukan di sini. Di Accounts Center pilih “Export your information”, lalu kembali membawa file ZIP-nya.',
+    connectAction: 'Buka Accounts Center Instagram',
+    dropTitle: 'Langkah 2 · Seret file ekspor ke sini',
     dropActive: 'Lepaskan untuk membaca file',
     dropOr: 'atau',
     chooseFiles: 'Pilih file',
-    dropHint: 'ZIP, JSON, atau HTML dari “Download your information”. Boleh beberapa file sekaligus.',
+    dropHint: 'ZIP, JSON, atau HTML dari ekspor resmi Instagram. Boleh beberapa file sekaligus.',
     inputLabel: 'Pilih file ekspor Instagram',
     processing: 'Memproses file…',
     stageReading: 'Membaca {file}',
@@ -239,14 +244,15 @@ export const id = {
     guideIntro:
       'Data diambil lewat fitur resmi Meta Accounts Center. Kamu tidak perlu memberikan password apa pun ke EZUnfollow.',
     guideSteps: [
-      'Buka Instagram → profilmu → menu ☰ → “Accounts Center” (Pusat Akun).',
-      'Pilih “Your information and permissions” → “Download your information” (di beberapa versi: “Export your information”).',
-      'Pilih “Download or transfer information”, pilih akun Instagram-mu, lalu “Some of your information”.',
-      'Centang “Followers and following”. Opsional: centang juga “Likes” dan “Comments” untuk Interaction Analyzer.',
-      'Pilih “Download to device”. Rentang tanggal: “All time”. Format: “JSON” (disarankan) atau “HTML”. Lalu “Create files”.',
-      'Tunggu pemberitahuan dari Instagram, unduh file ZIP-nya, lalu seret ke halaman ini — tidak perlu diekstrak.',
+      'Tekan “Buka Accounts Center Instagram” dan login di Instagram. Dari aplikasi: profil → menu ☰ → “Accounts Center” (Pusat Akun) → “Your information and permissions”.',
+      'Pilih “Export your information” (di versi lama: “Download your information”), lalu “Create export”.',
+      'Pilih akun Instagram-mu → “Next” → “Export to device”.',
+      'Pada pilihan informasi, cukup centang “Followers and following”. Opsional: centang juga “Likes” dan “Comments” untuk Interaction Analyzer.',
+      'Rentang tanggal: “All time”. Format: “JSON” (disarankan) atau “HTML”. Lalu “Start export” (di versi lama: “Create files”).',
+      'Tunggu pemberitahuan dari Instagram, unduh ZIP-nya dari “Available downloads”, lalu seret ke halaman ini — tidak perlu diekstrak.',
     ],
-    guideNote: 'Nama menu bisa sedikit berbeda tergantung versi aplikasi dan bahasa.',
+    guideNote:
+      'Nama menu bisa sedikit berbeda tergantung versi aplikasi dan bahasa. Waktu tunggu ditentukan Instagram (menurut mereka bisa sampai 30 hari), dan file yang sudah siap hanya tersedia empat hari.',
     sampleTitle: 'Belum punya file ekspor?',
     sampleBody: 'Coba alurnya dengan data sintetis — bukan data akun siapa pun.',
     sampleDownload: 'Unduh ZIP contoh',
@@ -391,7 +397,6 @@ export const id = {
     autoOpen: 'Buka profil berikutnya otomatis',
     end: 'Akhiri sesi',
     currentLabel: 'Akun saat ini',
-    newTab: 'tab baru',
     openAgain: 'Buka profil lagi',
     markUnfollowed: 'Sudah di-unfollow',
     markHint: 'Buka profilnya dulu, unfollow di Instagram, lalu tandai di sini.',

@@ -36,6 +36,7 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 | ✅ | Kerangka aplikasi: sidebar, top bar, laci mobile, logo user-minus |
 | ✅ | Dashboard dan grafik perubahan |
 | ✅ | Import Data: drag and drop, pratinjau, panduan Meta Accounts Center |
+| ✅ | Import Data: tombol ke halaman ekspor resmi Instagram (login di Instagram, bukan di aplikasi) |
 | ✅ | Followers, Following, Not Following Back, Mutual Followers |
 | ✅ | Cleanup Manager: rekomendasi, antrean review, riwayat, progres |
 | ✅ | Mode Unfollow Cepat: masukkan semua yang tidak follow back, antrean terpandu satu akun per layar |

@@ -107,7 +107,7 @@ describe('mode unfollow cepat', () => {
     expect(link).toHaveAttribute('target', '_blank');
     expect(link.getAttribute('rel')).toContain('noopener');
     expect(link.getAttribute('rel')).toContain('noreferrer');
-    expect(link).toHaveAccessibleName(`${id.common.openInstagramProfile}: @${first} (${id.quick.newTab})`);
+    expect(link).toHaveAccessibleName(`${id.common.openInstagramProfile}: @${first} (${id.common.newTab})`);
 
     await user.click(link);
     expect(clickedProfiles).toEqual([profileOf(first)]);
