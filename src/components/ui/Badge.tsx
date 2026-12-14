@@ -27,13 +27,13 @@ export function Badge({ tone = 'soft', icon, children }: { tone?: BadgeTone; ico
 }
 
 /** Avatar inisial. Aplikasi tidak pernah memuat foto profil dari Instagram. */
-export function Avatar({ initial, size = 'md' }: { initial: string; size?: 'sm' | 'md' }) {
+export function Avatar({ initial, size = 'md' }: { initial: string; size?: 'sm' | 'md' | 'lg' }) {
   return (
     <span
       aria-hidden="true"
       className={cx(
         'inline-flex flex-none items-center justify-center rounded-full bg-ink font-semibold text-neon',
-        size === 'sm' ? 'h-8 w-8 text-xs' : 'h-9 w-9 text-small',
+        size === 'sm' ? 'h-8 w-8 text-xs' : size === 'lg' ? 'h-14 w-14 text-xl' : 'h-9 w-9 text-small',
       )}
     >
       {initial}

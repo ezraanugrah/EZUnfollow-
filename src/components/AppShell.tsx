@@ -112,7 +112,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
   // Di layar pendek daftar menu bisa bergulir; pastikan menu aktif tetap terlihat.
   useEffect(() => {
-    navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
+    navRef.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
   }, [path]);
 
   return (
@@ -122,14 +122,16 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
           <p className="px-3 pb-1.5 text-xs font-semibold tracking-wider text-ash uppercase">{group.title}</p>
           <ul className="space-y-0.5">
             {group.items.map((item) => {
-              const active = item.to === path;
+              const exact = item.to === path;
+              // Sub-halaman (mis. /cleanup/quick) tetap menyalakan menu induknya.
+              const active = exact || (item.to !== '/' && Boolean(path?.startsWith(`${item.to}/`)));
               const Icon = item.icon;
               return (
                 <li key={item.to}>
                   <Link
                     to={item.to}
                     onClick={onNavigate}
-                    aria-current={active ? 'page' : undefined}
+                    aria-current={exact ? 'page' : active ? 'true' : undefined}
                     className={cx(
                       'flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-soft lg:h-9',
                       active ? 'bg-neon text-ink' : 'text-white hover:bg-coal',

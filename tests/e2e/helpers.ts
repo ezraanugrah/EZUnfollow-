@@ -28,6 +28,7 @@ export const ROUTES = [
   '/mutual',
   '/interactions',
   '/cleanup',
+  '/cleanup/quick',
   '/feed',
   '/history',
   '/settings',

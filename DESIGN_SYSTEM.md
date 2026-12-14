@@ -111,7 +111,7 @@ Token didefinisikan satu kali di `src/index.css` (blok `@theme` Tailwind CSS 4) 
 | **Card** | `light`: putih, garis `line`, radius 16 px, padding 20–24 px. `dark`: hitam, teks `ash`, judul putih — untuk grafik dan "Tentang" |
 | **StatCard** | Label, angka display, keterangan, ikon neon di atas kotak hitam. Varian `highlight`: kartu hitam dengan angka neon untuk angka yang perlu ditindak ("Tidak follow back") |
 | **Badge** | `neon` (isi neon), `dark` (hitam, teks neon), `cyan`, `pink` (isi bergaris hitam), `soft` (abu lembut), `outline` (garis, teks `muted`) |
-| **Avatar** | Inisial neon di atas lingkaran hitam |
+| **Avatar** | Inisial neon di atas lingkaran hitam; ukuran `sm`/`md`/`lg` (besar untuk akun di Mode Unfollow Cepat) |
 | **Input / Select / Search** | Tinggi 40 px, garis `line-strong`, latar putih |
 | **Checkbox** (`.ez-check`) | Kotak 18 px; tercentang = hitam dengan centang neon; *indeterminate* = hitam dengan garis neon |
 | **Tabs / Segmented** | Wadah pil putih; pilihan aktif = hitam dengan teks neon; jumlah ditampilkan di samping label |
@@ -126,6 +126,7 @@ Token didefinisikan satu kali di `src/index.css` (blok `@theme` Tailwind CSS 4) 
 | **EmptyState** | Ikon neon di atas kotak hitam, judul, penjelasan, satu aksi utama; varian bergaris putus-putus untuk "memang tidak ada hasil" |
 | **DataUnavailable** | Varian EmptyState untuk data yang memang tidak ada di ekspor — tidak pernah diganti angka nol |
 | **Skeleton** | Blok abu berdenyut lembut saat memuat |
+| **Kartu sesi cepat** | Satu akun per layar: avatar besar, `@username` utuh (tidak dipotong), dua langkah berdampingan — tautan *Buka Profil Instagram* dan tombol *Sudah di-unfollow*. Langkah yang sedang gilirannya memakai isian neon, yang lain putih bergaris; *Sudah di-unfollow* nonaktif sampai profil dibuka. Di bawahnya: Lewati, Pertahankan, Urungkan. Setiap berganti akun, fokus pindah ke namanya |
 | **LineChart** | SVG di atas kartu hitam; lihat bagian 8 |
 
 Avatar akun adalah **inisial**. Aplikasi tidak pernah memuat foto profil dari Instagram.

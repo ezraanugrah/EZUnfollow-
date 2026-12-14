@@ -38,6 +38,7 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 | ✅ | Import Data: drag and drop, pratinjau, panduan Meta Accounts Center |
 | ✅ | Followers, Following, Not Following Back, Mutual Followers |
 | ✅ | Cleanup Manager: rekomendasi, antrean review, riwayat, progres |
+| ✅ | Mode Unfollow Cepat: masukkan semua yang tidak follow back, antrean terpandu satu akun per layar |
 | ✅ | Interaction Analyzer dengan "Data Tidak Tersedia" |
 | ✅ | Feed Manager: daftar pertahankan/mute/unfollow, favorit, panduan |
 | ✅ | History: snapshot, perbandingan, grafik pertumbuhan, log aktivitas |
@@ -60,8 +61,9 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 |--------|-----------|
 | ✅ | `README.md` lengkap |
 | ✅ | Push ke feature branch dan buka Pull Request |
-| ⏳ | Tinjauan dan persetujuan pemilik proyek |
-| ⏳ | Merge ke `main` (setelah disetujui) |
+| ✅ | Tinjauan dan persetujuan pemilik proyek (v1.0) |
+| ✅ | Merge v1.0 ke `main` |
+| ⏳ | Tinjauan dan merge Mode Unfollow Cepat (Pull Request terpisah) |
 | ⏳ | Deploy produksi ke Vercel (setelah disetujui) |
 
 ---
@@ -70,7 +72,6 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 
 | Gagasan | Manfaat |
 |---------|---------|
-| 💡 Mode Unfollow Cepat | Antrean terpandu: profil dibuka satu per satu di tab Instagram yang sama, pengguna mengetuk Unfollow sendiri, lalu lanjut otomatis ke akun berikutnya |
 | 💡 PWA / mode offline penuh | Bisa dipasang di layar utama, jalan tanpa internet |
 | 💡 Pulihkan dari cadangan JSON | Pindah perangkat tanpa kehilangan riwayat |
 | 💡 Parsing di Web Worker | Antarmuka tetap responsif untuk ekspor sangat besar |

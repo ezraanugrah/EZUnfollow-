@@ -13,6 +13,7 @@ import { FeedPage } from './pages/FeedPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { ImportPage } from './pages/ImportPage';
 import { InteractionsPage } from './pages/InteractionsPage';
+import { QuickModePage } from './pages/QuickModePage';
 import { SettingsPage } from './pages/SettingsPage';
 import { type RoutePath, RouterProvider, useRouter } from './router';
 import { AppStoreProvider } from './store/AppStore';
@@ -28,6 +29,7 @@ const ROUTES: Record<RoutePath, { page: ComponentType; title: keyof Dictionary['
   '/mutual': { page: MutualPage, title: 'mutual' },
   '/interactions': { page: InteractionsPage, title: 'interactions' },
   '/cleanup': { page: CleanupPage, title: 'cleanup' },
+  '/cleanup/quick': { page: QuickModePage, title: 'quick' },
   '/feed': { page: FeedPage, title: 'feed' },
   '/history': { page: HistoryPage, title: 'history' },
   '/settings': { page: SettingsPage, title: 'settings' },
