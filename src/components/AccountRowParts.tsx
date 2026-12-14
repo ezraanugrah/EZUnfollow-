@@ -83,12 +83,14 @@ interface AccountItemProps {
   leading?: ReactNode;
   /** Baris keterangan dan badge di bawah username. */
   children?: ReactNode;
+  /** Tombol ikon ringkas yang tetap sebaris dengan username, juga di layar kecil. */
+  trailing?: ReactNode;
   actions?: ReactNode;
   selected?: boolean;
 }
 
 /** Satu baris akun: avatar inisial, @username, keterangan, dan aksi yang membungkus rapi di layar kecil. */
-export function AccountItem({ username, leading, children, actions, selected }: AccountItemProps) {
+export function AccountItem({ username, leading, children, trailing, actions, selected }: AccountItemProps) {
   return (
     <li
       className={cx(
@@ -104,8 +106,9 @@ export function AccountItem({ username, leading, children, actions, selected }: 
         <p className="truncate font-semibold text-ink">@{username}</p>
         {children}
       </div>
+      {trailing ? <div className="flex flex-none items-center gap-0.5">{trailing}</div> : null}
       {actions ? (
-        <div className="flex flex-wrap items-center gap-1.5 sm:ml-auto sm:justify-end">{actions}</div>
+        <div className="flex basis-full flex-wrap items-center gap-1.5 sm:basis-auto sm:justify-end">{actions}</div>
       ) : null}
     </li>
   );

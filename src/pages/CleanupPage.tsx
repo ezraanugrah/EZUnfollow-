@@ -279,6 +279,18 @@ export function CleanupPage() {
                   <AccountItem
                     key={item.username}
                     username={item.username}
+                    trailing={
+                      <IconButton
+                        label={`${t.cleanup.removeFromQueue}: @${item.username}`}
+                        onClick={() =>
+                          void store
+                            .removeFromQueue([item.username])
+                            .then(() => toast(f(t.cleanup.toastRemoved, { username: item.username })))
+                        }
+                      >
+                        <X size={17} aria-hidden="true" />
+                      </IconButton>
+                    }
                     actions={
                       <>
                         <ProfileLink username={item.username} mode="button" label={t.common.openInstagramProfile} />
@@ -315,16 +327,6 @@ export function CleanupPage() {
                         >
                           {t.cleanup.keep}
                         </Button>
-                        <IconButton
-                          label={`${t.cleanup.removeFromQueue}: @${item.username}`}
-                          onClick={() =>
-                            void store
-                              .removeFromQueue([item.username])
-                              .then(() => toast(f(t.cleanup.toastRemoved, { username: item.username })))
-                          }
-                        >
-                          <X size={17} aria-hidden="true" />
-                        </IconButton>
                       </>
                     }
                   >

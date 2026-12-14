@@ -203,14 +203,16 @@ export function AccountList({ entries, exportName, dateLabel, relationOptions, e
         />
       ) : null}
 
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
-        <SearchInput
-          value={query}
-          onChange={withReset(setQuery)}
-          label={t.lists.searchLabel}
-          placeholder={t.lists.searchPlaceholder}
-          clearLabel={t.common.clearSearch}
-        />
+      <div className="grid gap-2 sm:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
+        <div className="min-w-0 sm:col-span-3 xl:col-span-1">
+          <SearchInput
+            value={query}
+            onChange={withReset(setQuery)}
+            label={t.lists.searchLabel}
+            placeholder={t.lists.searchPlaceholder}
+            clearLabel={t.common.clearSearch}
+          />
+        </div>
         <Select
           label={t.lists.filterProtection}
           hideLabel

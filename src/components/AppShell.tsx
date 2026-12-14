@@ -108,11 +108,17 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const { t, num } = useI18n();
   const { path } = useRouter();
   const groups = useNavGroups();
+  const navRef = useRef<HTMLElement>(null);
+
+  // Di layar pendek daftar menu bisa bergulir; pastikan menu aktif tetap terlihat.
+  useEffect(() => {
+    navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
+  }, [path]);
 
   return (
-    <nav aria-label={t.app.mainNav} className="flex-1 overflow-y-auto px-3 pb-4">
+    <nav ref={navRef} aria-label={t.app.mainNav} className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
       {groups.map((group) => (
-        <div key={group.title} className="mt-5 first:mt-2">
+        <div key={group.title} className="mt-4 first:mt-2">
           <p className="px-3 pb-1.5 text-xs font-semibold tracking-wider text-ash uppercase">{group.title}</p>
           <ul className="space-y-0.5">
             {group.items.map((item) => {
@@ -125,7 +131,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
                     onClick={onNavigate}
                     aria-current={active ? 'page' : undefined}
                     className={cx(
-                      'flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-soft',
+                      'flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-soft lg:h-9',
                       active ? 'bg-neon text-ink' : 'text-white hover:bg-coal',
                     )}
                   >

@@ -11,7 +11,7 @@ interface ProgressBarProps {
   onDark?: boolean;
 }
 
-/** Batang progres bergaya tabung neon: trek hitam, isi neon. */
+/** Batang progres: trek netral, isi neon berbingkai hitam (neon polos di atas permukaan hitam). */
 export function ProgressBar({ value, label, onDark }: ProgressBarProps) {
   const percent = Math.round(Math.max(0, Math.min(1, value)) * 100);
   return (
@@ -21,10 +21,13 @@ export function ProgressBar({ value, label, onDark }: ProgressBarProps) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
-      className={cx('h-3 w-full overflow-hidden rounded-full p-0.5', onDark ? 'bg-coal-line' : 'bg-ink')}
+      className={cx('h-3 w-full overflow-hidden rounded-full', onDark ? 'bg-coal-line' : 'bg-line')}
     >
       <div
-        className="h-full rounded-full bg-neon transition-[width] duration-200 ease-soft"
+        className={cx(
+          'h-full rounded-full bg-neon transition-[width] duration-200 ease-soft',
+          !onDark && percent > 0 && 'border-2 border-ink',
+        )}
         style={{ width: `${percent}%` }}
       />
     </div>

@@ -155,22 +155,22 @@ export function FeedPage() {
                   <AccountItem
                     key={row.username}
                     username={row.username}
-                    actions={
+                    trailing={
                       <>
-                        {(['keep', 'mute', 'unfollow'] as const).map((list) => (
-                          <Button
-                            key={list}
-                            size="sm"
-                            aria-label={`${listLabel[list]}: @${row.username}`}
-                            onClick={() => void moveTo(row.username, list)}
-                          >
-                            {listLabel[list]}
-                          </Button>
-                        ))}
                         <ProtectButtons only="favorite" row={{ username: row.username, favorite: false, whitelist: false }} />
                         <ProfileLink username={row.username} />
                       </>
                     }
+                    actions={(['keep', 'mute', 'unfollow'] as const).map((list) => (
+                      <Button
+                        key={list}
+                        size="sm"
+                        aria-label={`${listLabel[list]}: @${row.username}`}
+                        onClick={() => void moveTo(row.username, list)}
+                      >
+                        {listLabel[list]}
+                      </Button>
+                    ))}
                   >
                     <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                       {row.followsYou ? null : <Badge tone="dark">{t.feed.reasonNotFollowingBack}</Badge>}
