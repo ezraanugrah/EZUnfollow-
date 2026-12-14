@@ -61,8 +61,9 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 |--------|-----------|
 | ✅ | `README.md` lengkap |
 | ✅ | Push ke feature branch dan buka Pull Request |
-| ⏳ | Tinjauan dan persetujuan pemilik proyek |
-| ⏳ | Merge ke `main` (setelah disetujui) |
+| ✅ | Tinjauan dan persetujuan pemilik proyek (v1.0) |
+| ✅ | Merge v1.0 ke `main` |
+| ⏳ | Tinjauan dan merge Mode Unfollow Cepat (Pull Request terpisah) |
 | ⏳ | Deploy produksi ke Vercel (setelah disetujui) |
 
 ---
