@@ -33,12 +33,16 @@ Alasannya sederhana: Instagram tidak menyediakan API resmi untuk mengambil dafta
 
 ## Cara mengambil data dari Instagram
 
-1. Buka Instagram → profil → menu ☰ → **Accounts Center**.
-2. **Your information and permissions** → **Download your information**.
-3. **Download or transfer information** → pilih akun → **Some of your information**.
-4. Centang **Followers and following**. Opsional: **Likes** dan **Comments** untuk Interaction Analyzer.
-5. **Download to device** · rentang **All time** · format **JSON** (disarankan) atau HTML → **Create files**.
-6. Setelah Instagram memberi tahu file siap, unduh ZIP-nya dan seret ke halaman Import Data. Tidak perlu diekstrak.
+Halaman Import Data punya tombol **Buka Accounts Center Instagram** yang langsung membuka halaman resmi Instagram untuk meminta data. Login terjadi di Instagram, bukan di EZUnfollow.
+
+1. Tekan tombol itu (atau di aplikasi Instagram: profil → menu ☰ → **Accounts Center** → **Your information and permissions**).
+2. **Export your information** → **Create export** (di versi lama: *Download your information*).
+3. Pilih akunmu → **Next** → **Export to device**.
+4. Pada pilihan informasi, cukup centang **Followers and following**. Opsional: **Likes** dan **Comments** untuk Interaction Analyzer.
+5. Rentang **All time** · format **JSON** (disarankan) atau HTML → **Start export**.
+6. Setelah Instagram memberi tahu file siap, unduh ZIP-nya dari **Available downloads** dan seret ke halaman Import Data. Tidak perlu diekstrak.
+
+Nama menu mengikuti [Pusat Bantuan Instagram](https://help.instagram.com/181231772500920) dan bisa sedikit berbeda antar versi. Waktu tunggu ditentukan Instagram (menurut mereka bisa sampai 30 hari), dan file yang sudah siap hanya tersedia empat hari.
 
 Belum punya file? Halaman Import Data menyediakan ZIP contoh sintetis dan tombol "Coba dengan data contoh".
 
@@ -56,7 +60,7 @@ Setiap profil dibuka di tab baru yang terisolasi (`noopener noreferrer`), jadi I
 
 - Semua file dibaca dan diurai di browser; hasilnya disimpan di IndexedDB perangkat ini.
 - Build produksi memasang Content Security Policy `connect-src 'none'`: `fetch`, XHR, beacon, dan WebSocket diblokir oleh browser, sehingga aplikasi **tidak bisa** mengirim data ke mana pun.
-- Font di-hosting sendiri; foto profil tidak pernah dimuat; satu-satunya tautan keluar adalah profil Instagram, dibuka di tab baru dengan `noopener noreferrer`.
+- Font di-hosting sendiri; foto profil tidak pernah dimuat. Tautan keluar hanya menuju Instagram sendiri — profil akun dan halaman Accounts Center resmi — dan selalu dibuka di tab baru dengan `noopener noreferrer`, tanpa parameter apa pun.
 - Impor dijaga batas ukuran dan pemeriksaan ZIP bomb; isi file tidak pernah dirender sebagai HTML.
 - Ekspor CSV menetralkan sel yang bisa ditafsirkan sebagai formula.
 - "Hapus Semua Data" di Settings mengosongkan seluruh penyimpanan lokal.

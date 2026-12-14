@@ -1,5 +1,5 @@
-import { expect, type Request, test } from '@playwright/test';
-import { accountList, id, importFiles, openEmptyApp, openNav, ROUTES, ZIP_B } from './helpers';
+import { expect, type Page, type Request, test } from '@playwright/test';
+import { accountList, id, importFiles, openEmptyApp, openNav, ROUTES, startsWith, ZIP_B } from './helpers';
 
 /** Jenis permintaan yang bisa membawa data keluar dari halaman. */
 const DATA_CHANNELS = new Set(['xhr', 'fetch', 'websocket', 'eventsource', 'ping', 'beacon']);
@@ -106,24 +106,74 @@ test('tidak ada cookie, pelacak, maupun kolom password; penyimpanan hanya di per
   expect(storage.session).toEqual([]);
 });
 
-test('satu-satunya tautan keluar adalah profil Instagram, dibuka aman di tab baru', async ({ page }) => {
+/** Halaman resmi Instagram tempat pengguna meminta ekspor datanya sendiri. */
+const ACCOUNTS_CENTER = 'https://accountscenter.instagram.com/info_and_permissions/';
+const PROFILE_URL = /^https:\/\/www\.instagram\.com\/[a-z0-9._]+\/$/;
+
+const externalLinks = (page: Page) =>
+  page.evaluate(() =>
+    Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]'))
+      .filter((anchor) => anchor.origin !== window.location.origin && !anchor.href.startsWith('blob:'))
+      .map((anchor) => ({ href: anchor.href, target: anchor.target, rel: anchor.rel })),
+  );
+
+test('tautan keluar hanya ke Instagram resmi (profil dan Accounts Center), dibuka aman di tab baru', async ({ page }) => {
   await openEmptyApp(page);
+
+  // Import Data sebelum ada data: satu-satunya tautan keluar adalah Accounts Center resmi.
+  await page.goto('/import');
+  const step = page.getByRole('region', { name: id.importPage.connectTitle });
+  await expect(step.getByRole('link', { name: startsWith(id.importPage.connectAction) })).toBeVisible();
+  expect((await externalLinks(page)).map((link) => link.href)).toEqual([ACCOUNTS_CENTER]);
+
   await importFiles(page, [ZIP_B]);
   await openNav(page, id.nav.notFollowingBack);
   await expect(accountList(page).getByRole('listitem').first()).toBeVisible();
+  expect((await externalLinks(page)).length).toBeGreaterThan(0);
 
-  const links = await page.evaluate(() =>
-    Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]'))
-      .filter((anchor) => anchor.origin !== window.location.origin)
-      .map((anchor) => ({ href: anchor.href, target: anchor.target, rel: anchor.rel })),
-  );
-  expect(links.length).toBeGreaterThan(0);
-  for (const link of links) {
-    expect(link.href).toMatch(/^https:\/\/www\.instagram\.com\/[a-z0-9._]+\/$/);
-    expect(link.target).toBe('_blank');
-    expect(link.rel).toContain('noopener');
-    expect(link.rel).toContain('noreferrer');
+  for (const route of ROUTES) {
+    await page.goto(route);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    for (const link of await externalLinks(page)) {
+      expect(link.href === ACCOUNTS_CENTER || PROFILE_URL.test(link.href), `${route}: ${link.href}`).toBe(true);
+      expect(link.target, link.href).toBe('_blank');
+      expect(link.rel, link.href).toContain('noopener');
+      expect(link.rel, link.href).toContain('noreferrer');
+    }
   }
+});
+
+test('membuka Accounts Center: tab terpisah tanpa opener dan tanpa referrer, tanpa data yang ikut terkirim', async ({
+  page,
+  context,
+}) => {
+  // Instagram tidak sungguh dihubungi: permintaan dicatat lalu dijawab halaman tiruan.
+  const seen: Array<{ url: string; method: string; referer: string | undefined; body: string | null }> = [];
+  await context.route('https://accountscenter.instagram.com/**', async (route) => {
+    const request = route.request();
+    seen.push({
+      url: request.url(),
+      method: request.method(),
+      referer: request.headers().referer,
+      body: request.postData(),
+    });
+    await route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>stub</title>' });
+  });
+
+  await openEmptyApp(page);
+  await importFiles(page, [ZIP_B]);
+  await page.goto('/import');
+  const link = page
+    .getByRole('region', { name: id.importPage.connectTitle })
+    .getByRole('link', { name: startsWith(id.importPage.connectAction) });
+  const [popup] = await Promise.all([context.waitForEvent('page'), link.click()]);
+  await popup.waitForLoadState();
+  expect(popup.url()).toBe(ACCOUNTS_CENTER);
+  expect(await popup.evaluate(() => window.opener)).toBeNull();
+  await popup.close();
+
+  // Alamatnya polos: tidak ada username, token, atau parameter apa pun yang dititipkan.
+  expect(seen).toEqual([{ url: ACCOUNTS_CENTER, method: 'GET', referer: undefined, body: null }]);
 });
 
 test('halaman menyatakan batasannya: tidak berafiliasi dan tidak ada tindakan otomatis', async ({ page }) => {

@@ -36,6 +36,7 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 | ✅ | Kerangka aplikasi: sidebar, top bar, laci mobile, logo user-minus |
 | ✅ | Dashboard dan grafik perubahan |
 | ✅ | Import Data: drag and drop, pratinjau, panduan Meta Accounts Center |
+| ✅ | Import Data: tombol ke halaman ekspor resmi Instagram (login di Instagram, bukan di aplikasi) |
 | ✅ | Followers, Following, Not Following Back, Mutual Followers |
 | ✅ | Cleanup Manager: rekomendasi, antrean review, riwayat, progres |
 | ✅ | Mode Unfollow Cepat: masukkan semua yang tidak follow back, antrean terpandu satu akun per layar |
@@ -63,7 +64,7 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 | ✅ | Push ke feature branch dan buka Pull Request |
 | ✅ | Tinjauan dan persetujuan pemilik proyek (v1.0) |
 | ✅ | Merge v1.0 ke `main` |
-| ⏳ | Tinjauan dan merge Mode Unfollow Cepat (Pull Request terpisah) |
+| ✅ | Merge Mode Unfollow Cepat ke `main` |
 | ⏳ | Deploy produksi ke Vercel (setelah disetujui) |
 
 ---

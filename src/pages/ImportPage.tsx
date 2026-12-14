@@ -3,6 +3,7 @@ import {
   CircleCheck,
   CloudUpload,
   Download,
+  ExternalLink,
   FileArchive,
   LayoutDashboard,
   Lock,
@@ -28,6 +29,7 @@ import {
   type ImportProgress,
   type ImportResult,
 } from '../lib/importer';
+import { INSTAGRAM_DATA_URL } from '../lib/links';
 import { type SaveImportOutcome, useAppStore } from '../store/AppStore';
 
 const SAMPLE_ZIP_URL = '/sample/ezunfollow-sample-export.zip';
@@ -147,6 +149,33 @@ export function ImportPage() {
   return (
     <>
       <PageHeader title={t.importPage.title} subtitle={t.importPage.subtitle} />
+
+      {phase === 'idle' ? (
+        <Card tone="dark" className="mb-4" aria-labelledby="import-connect-title">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <div className="min-w-0 flex-1 basis-72">
+              <h2 id="import-connect-title" className="text-h3 font-semibold text-white">
+                {t.importPage.connectTitle}
+              </h2>
+              <p className="mt-0.5 text-small text-ash">{t.importPage.connectBody}</p>
+            </div>
+            {/* Tautan biasa ke halaman resmi Instagram: login terjadi di sana, bukan di aplikasi ini. */}
+            <a
+              href={INSTAGRAM_DATA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cx(
+                'inline-flex h-10 flex-none items-center justify-center gap-2 rounded-lg border border-neon bg-neon px-4 text-sm font-semibold whitespace-nowrap text-ink',
+                'transition-colors duration-150 ease-soft hover:bg-ink hover:text-neon',
+              )}
+            >
+              <ExternalLink size={16} aria-hidden="true" />
+              {t.importPage.connectAction}{' '}
+              <span className="sr-only">({t.common.newTab})</span>
+            </a>
+          </div>
+        </Card>
+      ) : null}
 
       <div className="grid items-start gap-4 lg:grid-cols-5">
         <div className="min-w-0 space-y-4 lg:col-span-3">

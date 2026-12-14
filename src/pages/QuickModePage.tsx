@@ -384,7 +384,7 @@ export function QuickModePage() {
             <ExternalLink size={16} aria-hidden="true" />
             {isOpened ? t.quick.openAgain : t.common.openInstagramProfile}
             <span className="sr-only">
-              : @{current} ({t.quick.newTab})
+              : @{current} ({t.common.newTab})
             </span>
           </a>
           <Button

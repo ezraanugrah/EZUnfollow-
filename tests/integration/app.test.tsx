@@ -89,6 +89,31 @@ describe('impor data', () => {
     expect(screen.getAllByText(id.dashboard.needTwoSnapshots).length).toBeGreaterThan(0);
   });
 
+  it('langkah 1 menautkan ke Accounts Center resmi Instagram — login terjadi di sana, bukan di aplikasi', async () => {
+    const user = userEvent.setup();
+    renderApp('/import');
+    await screen.findByRole('heading', { level: 1, name: id.importPage.title });
+
+    const step = screen.getByRole('region', { name: id.importPage.connectTitle });
+    const link = within(step).getByRole('link');
+    expect(link).toHaveAccessibleName(`${id.importPage.connectAction} (${id.common.newTab})`);
+    expect(link).toHaveAttribute('href', 'https://accountscenter.instagram.com/info_and_permissions/');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link.getAttribute('rel')).toContain('noopener');
+    expect(link.getAttribute('rel')).toContain('noreferrer');
+    expect(within(step).getByText(id.importPage.connectBody)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: id.importPage.dropTitle })).toBeInTheDocument();
+
+    // Aplikasi sendiri tidak pernah meminta kredensial.
+    expect(document.querySelector('input[type="password"]')).toBeNull();
+    expect(document.querySelector('form')).toBeNull();
+
+    // Begitu file dibaca, langkah 1 menyingkir agar pratinjau jadi fokus.
+    await user.upload(screen.getByLabelText(id.importPage.inputLabel), fixtureFile(ZIP_B));
+    await screen.findByRole('region', { name: id.importPage.previewTitle }, { timeout: 5000 });
+    expect(screen.queryByRole('region', { name: id.importPage.connectTitle })).not.toBeInTheDocument();
+  });
+
   it('file yang tidak dikenali ditolak dengan pesan yang jelas dan tidak bisa disimpan', async () => {
     const user = userEvent.setup();
     renderApp('/import');

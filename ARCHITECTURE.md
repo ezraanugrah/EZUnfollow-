@@ -35,7 +35,7 @@ EZUnfollow adalah **Single Page Application murni sisi klien**. Tidak ada backen
    Hosting statis (Vercel)                       instagram.com (manual)
 ```
 
-Satu-satunya hubungan dengan Instagram adalah **tautan profil biasa** yang dibuka pengguna di tab baru. Aplikasi tidak pernah memanggil Instagram. Di Mode Unfollow Cepat, profil akun berikutnya dibuka dengan `window.open(url, '_blank', 'noopener,noreferrer')` langsung dari klik pengguna — tetap navigasi biasa di tab terpisah, tanpa opener dan tanpa referrer; karena itu tab lama tidak bisa dipakai ulang.
+Satu-satunya hubungan dengan Instagram adalah **tautan biasa** yang dibuka pengguna di tab baru: profil akun (`www.instagram.com/<username>/`) dan halaman Accounts Center resmi tempat pengguna meminta ekspornya sendiri (`accountscenter.instagram.com/info_and_permissions/`, konstanta di `src/lib/links.ts`). Login selalu terjadi di Instagram. Aplikasi tidak pernah memanggil Instagram. Di Mode Unfollow Cepat, profil akun berikutnya dibuka dengan `window.open(url, '_blank', 'noopener,noreferrer')` langsung dari klik pengguna — tetap navigasi biasa di tab terpisah, tanpa opener dan tanpa referrer; karena itu tab lama tidak bisa dipakai ulang.
 
 ## 2. Tumpukan teknologi
 
@@ -83,6 +83,7 @@ EZUnfollow/
 │   │   ├── interactions.ts      agregasi interaksi per periode
 │   │   ├── export.ts            CSV/JSON + unduhan
 │   │   ├── quick.ts             Mode Unfollow Cepat: kandidat, urutan sesi, buka profil
+│   │   ├── links.ts             alamat resmi Instagram yang ditautkan (Accounts Center)
 │   │   ├── db.ts                IndexedDB
 │   │   └── demo.ts              data contoh sintetis
 │   ├── i18n/                    kamus ID/EN + provider

@@ -80,6 +80,7 @@ export const en: Dictionary = {
     closeNotification: 'Dismiss notification',
     notifications: 'Notifications',
     clearSearch: 'Clear search',
+    newTab: 'new tab',
   },
 
   relation: {
@@ -146,11 +147,15 @@ export const en: Dictionary = {
   importPage: {
     title: 'Import Data',
     subtitle: 'Add your official Instagram export. Files are read in your browser and never uploaded.',
-    dropTitle: 'Drop your export files here',
+    connectTitle: 'Step 1 · Request your data on Instagram',
+    connectBody:
+      'You log in on Instagram, not here. In Accounts Center choose “Export your information”, then come back with the ZIP file.',
+    connectAction: 'Open Instagram Accounts Center',
+    dropTitle: 'Step 2 · Drop your export files here',
     dropActive: 'Release to read the files',
     dropOr: 'or',
     chooseFiles: 'Choose files',
-    dropHint: 'ZIP, JSON, or HTML from “Download your information”. Multiple files are fine.',
+    dropHint: 'ZIP, JSON, or HTML from Instagram’s official export. Multiple files are fine.',
     inputLabel: 'Choose Instagram export files',
     processing: 'Processing files…',
     stageReading: 'Reading {file}',
@@ -231,14 +236,15 @@ export const en: Dictionary = {
     guideIntro:
       'The data comes from the official Meta Accounts Center feature. You never need to give EZUnfollow any password.',
     guideSteps: [
-      'Open Instagram → your profile → the ☰ menu → “Accounts Center”.',
-      'Choose “Your information and permissions” → “Download your information” (in some versions: “Export your information”).',
-      'Choose “Download or transfer information”, pick your Instagram account, then “Some of your information”.',
-      'Tick “Followers and following”. Optional: also tick “Likes” and “Comments” for the Interaction Analyzer.',
-      'Choose “Download to device”. Date range: “All time”. Format: “JSON” (recommended) or “HTML”. Then “Create files”.',
-      'Wait for Instagram’s notification, download the ZIP, and drop it on this page — no need to extract it.',
+      'Press “Open Instagram Accounts Center” and log in on Instagram. From the app: profile → the ☰ menu → “Accounts Center” → “Your information and permissions”.',
+      'Choose “Export your information” (older versions: “Download your information”), then “Create export”.',
+      'Pick your Instagram account → “Next” → “Export to device”.',
+      'In the information selection, tick only “Followers and following”. Optional: also tick “Likes” and “Comments” for the Interaction Analyzer.',
+      'Date range: “All time”. Format: “JSON” (recommended) or “HTML”. Then “Start export” (older versions: “Create files”).',
+      'Wait for Instagram’s notification, download the ZIP from “Available downloads”, and drop it on this page — no need to extract it.',
     ],
-    guideNote: 'Menu names may differ slightly depending on app version and language.',
+    guideNote:
+      'Menu names may differ slightly depending on app version and language. Instagram decides the waiting time (they say it can take up to 30 days), and a finished file stays available for four days only.',
     sampleTitle: 'No export file yet?',
     sampleBody: 'Try the flow with synthetic data — it belongs to no real account.',
     sampleDownload: 'Download sample ZIP',
@@ -383,7 +389,6 @@ export const en: Dictionary = {
     autoOpen: 'Open the next profile automatically',
     end: 'End session',
     currentLabel: 'Current account',
-    newTab: 'new tab',
     openAgain: 'Open profile again',
     markUnfollowed: 'Unfollowed',
     markHint: 'Open the profile first, unfollow on Instagram, then mark it here.',

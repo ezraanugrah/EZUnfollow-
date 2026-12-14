@@ -74,7 +74,7 @@ Navigasi: Dashboard · Import Data · Followers · Following · Not Following Ba
 - Normalisasi username (huruf kecil, tanpa `@`, tanpa URL) dan penghapusan duplikat.
 - Membaca data interaksi bila tersedia: `liked_posts`, `story_likes`, `post_comments_*`, `reels_comments`.
 - Pratinjau hasil sebelum disimpan: jumlah akun, duplikat yang dibuang, entri tidak valid, peringatan.
-- Panduan langkah demi langkah mengambil data lewat Meta Accounts Center.
+- Panduan langkah demi langkah mengambil data lewat Meta Accounts Center, dengan tombol yang membuka halaman resminya di tab baru. Login terjadi di Instagram; aplikasi tidak pernah meminta atau melihat kredensial.
 - ZIP contoh sintetis yang bisa diunduh untuk mencoba alur impor.
 
 **Kriteria terima:** fixture ZIP/JSON/HTML menghasilkan himpunan akun yang sama; file rusak, salah format, atau berbahaya ditolak tanpa merusak data yang sudah tersimpan.
