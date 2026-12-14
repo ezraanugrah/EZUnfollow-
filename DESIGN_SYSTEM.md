@@ -1,64 +1,76 @@
 # Design System — EZUnfollow
 
-Bahasa visual EZUnfollow: **merah dan putih**, modern, minimalis, profesional. Hanya light mode.
+Bahasa visual EZUnfollow: **hitam, putih, dan neon**. Hitam untuk kerangka, putih untuk isi, neon untuk hal yang perlu dilihat lebih dulu. Modern, tegas, tetap tenang dibaca. Satu tema saja (tanpa mode gelap/terang terpisah) — hitam dan putih sudah hadir berdampingan di setiap halaman.
 
-Token didefinisikan satu kali di `src/index.css` (blok `@theme` Tailwind CSS 4) dan dipakai lewat kelas utilitas, misalnya `bg-primary`, `text-ink`, `border-line`.
+Token didefinisikan satu kali di `src/index.css` (blok `@theme` Tailwind CSS 4) dan dipakai lewat kelas utilitas, misalnya `bg-neon`, `text-ink`, `border-line`.
 
 ---
 
 ## 1. Prinsip
 
-1. **Merah untuk makna, putih untuk ruang.** Merah dipakai pada aksi utama, angka penting, dan status aktif. Sisanya putih dan netral.
-2. **Tenang dan terbaca.** Hierarki dibangun dengan ukuran, ketebalan, dan jarak — bukan dengan banyak warna.
-3. **Jujur.** Keadaan kosong, memuat, dan "Data Tidak Tersedia" dirancang sama seriusnya dengan keadaan berisi.
-4. **Tanpa warna status tambahan.** Tidak ada hijau, kuning, atau biru. Makna naik/turun disampaikan dengan ikon, tanda `+`/`−`, dan teks.
+1. **Hitam membingkai, putih memuat, neon menunjuk.** Sidebar, top bar, grafik, dan kartu sorotan berwarna hitam. Konten berada di kartu putih. Neon hanya untuk aksi utama, angka penting, dan status aktif.
+2. **Aturan emas neon.** Neon **tidak pernah** menjadi teks di atas putih (kontras 1,19 : 1). Neon selalu berupa *isian* dengan teks dan garis hitam, atau berupa *teks/garis di atas hitam*.
+3. **Satu neon utama, dua pendukung.** Lime adalah suara utama. Cyan dan pink hanya muncul untuk membedakan (seri kedua pada grafik, status "sudah ditinjau", peringatan/aksi merusak).
+4. **Tenang dan terbaca.** Hierarki dibangun dengan ukuran, ketebalan, dan jarak. Neon yang dipakai di mana-mana berhenti berarti.
+5. **Jujur.** Keadaan kosong, memuat, dan "Data Tidak Tersedia" dirancang sama seriusnya dengan keadaan berisi.
 
 ## 2. Warna
 
-### 2.1 Merek
+### 2.1 Hitam dan putih
 
 | Token | Nilai | Pemakaian |
 |-------|-------|-----------|
-| `primary` | `#DC2626` | Tombol utama, tautan, angka sorotan, item navigasi aktif |
-| `primary-dark` (Secondary) | `#B91C1C` | Hover/pressed, teks merah di atas latar lembut |
-| `surface` (Background) | `#FFFFFF` | Kartu, sidebar, modal |
-| `soft` (Soft Background) | `#FFF7F7` | Latar halaman, baris hover |
-| `accent` | `#FEE2E2` | Latar badge, sorotan, ikon berlatar |
+| `ink` | `#0A0A0A` | Sidebar, top bar, kartu sorotan, judul, angka utama, garis tombol |
+| `coal` | `#171717` | Permukaan di atas hitam (hover menu, kotak info di sidebar) |
+| `coal-line` | `#2E2E2E` | Garis dan trek di atas hitam |
+| `ash` | `#A3A3A3` | Teks sekunder di atas hitam |
+| `body` | `#262626` | Teks isi |
+| `muted` | `#5C5C5C` | Teks sekunder, label, keterangan |
+| `surface` | `#FFFFFF` | Kartu, input, modal |
+| `soft` | `#F4F4F2` | Latar halaman, baris hover, ubin ringkasan |
+| `line` | `#E5E5E1` | Garis kartu dan pemisah |
+| `line-strong` | `#878782` | Garis input dan kotak centang (≥ 3 : 1) |
 
-### 2.2 Netral (teks dan garis)
+### 2.2 Neon
 
 | Token | Nilai | Pemakaian |
 |-------|-------|-----------|
-| `ink` | `#1C1917` | Judul, angka utama |
-| `body` | `#44403C` | Teks isi |
-| `muted` | `#6B6460` | Teks sekunder, label, keterangan |
-| `line` | `#F3E3E3` | Garis kartu dan pemisah |
-| `line-strong` | `#E5CFCF` | Garis input, garis yang perlu terlihat |
-| `accent-ink` | `#991B1B` | Teks di atas `accent` |
+| `neon` | `#C6FF00` | Tombol utama, menu aktif, angka sorotan di atas hitam, seri *Followers* pada grafik |
+| `neon-soft` | `#F1FFC4` | Baris terpilih, catatan privasi, area lepas file saat diseret |
+| `cyan` | `#00E5FF` | Seri *Following* pada grafik, badge "Sudah ditinjau" |
+| `pink` | `#FF3D8B` | Aksi merusak (hapus data), peringatan "masih di-follow" |
+| `pink-soft` | `#FFE3EE` | Latar catatan peringatan |
 
 ### 2.3 Kontras (WCAG 2.1)
 
 | Teks | Latar | Rasio | Lulus |
 |------|-------|-------|-------|
-| `#FFFFFF` | `primary #DC2626` | 4,83 : 1 | AA |
-| `#FFFFFF` | `primary-dark #B91C1C` | 6,47 : 1 | AA |
-| `primary #DC2626` | `#FFFFFF` | 4,83 : 1 | AA |
-| `primary #DC2626` | `soft #FFF7F7` | 4,58 : 1 | AA |
-| `primary-dark #B91C1C` | `accent #FEE2E2` | 5,30 : 1 | AA |
-| `accent-ink #991B1B` | `accent #FEE2E2` | 6,80 : 1 | AA |
-| `ink #1C1917` | `#FFFFFF` | 17,49 : 1 | AAA |
-| `body #44403C` | `#FFFFFF` | 10,27 : 1 | AAA |
-| `body #44403C` | `soft #FFF7F7` | 9,73 : 1 | AAA |
-| `muted #6B6460` | `#FFFFFF` | 5,81 : 1 | AA |
-| `muted #6B6460` | `soft #FFF7F7` | 5,50 : 1 | AA |
-| `muted #6B6460` | `accent #FEE2E2` | 4,75 : 1 | AA |
+| `ink #0A0A0A` | `neon #C6FF00` | 16,69 : 1 | AAA |
+| `neon #C6FF00` | `ink #0A0A0A` | 16,69 : 1 | AAA |
+| `neon #C6FF00` | `coal #171717` | 15,12 : 1 | AAA |
+| `ink #0A0A0A` | `neon-soft #F1FFC4` | 18,71 : 1 | AAA |
+| `ink #0A0A0A` | `cyan #00E5FF` | 12,87 : 1 | AAA |
+| `cyan #00E5FF` | `ink #0A0A0A` | 12,87 : 1 | AAA |
+| `ink #0A0A0A` | `pink #FF3D8B` | 5,93 : 1 | AA |
+| `pink #FF3D8B` | `ink #0A0A0A` | 5,93 : 1 | AA |
+| `ink #0A0A0A` | `pink-soft #FFE3EE` | 16,47 : 1 | AAA |
+| `#FFFFFF` | `ink #0A0A0A` | 19,80 : 1 | AAA |
+| `ash #A3A3A3` | `ink #0A0A0A` | 7,85 : 1 | AAA |
+| `ash #A3A3A3` | `coal #171717` | 7,11 : 1 | AAA |
+| `ink #0A0A0A` | `#FFFFFF` | 19,80 : 1 | AAA |
+| `body #262626` | `#FFFFFF` | 15,13 : 1 | AAA |
+| `body #262626` | `soft #F4F4F2` | 13,74 : 1 | AAA |
+| `muted #5C5C5C` | `#FFFFFF` | 6,69 : 1 | AA |
+| `muted #5C5C5C` | `soft #F4F4F2` | 6,07 : 1 | AA |
+| `muted #5C5C5C` | `neon-soft #F1FFC4` | 6,32 : 1 | AA |
+| `line-strong #878782` (garis) | `#FFFFFF` / `soft` | 3,61 / 3,28 : 1 | AA (komponen UI) |
 
-Aturan: `primary` **tidak** dipakai sebagai teks kecil di atas `accent` (3,95 : 1) — gunakan `accent-ink` atau `primary-dark`.
+**Kombinasi terlarang:** `neon` di atas putih (1,19 : 1), `cyan` di atas putih (1,54 : 1), `pink` sebagai teks di atas putih (3,34 : 1). Ketiganya hanya boleh menjadi isian bergaris hitam atau tampil di atas hitam.
 
 ## 3. Tipografi
 
 - **Font:** Inter Variable, di-hosting sendiri (tanpa CDN), cadangan `system-ui`.
-- **Angka:** `tabular-nums` pada statistik dan tabel agar kolom rata.
+- **Angka:** `tabular-nums` (utilitas `tabular`) pada statistik dan tabel agar kolom rata.
 
 | Gaya | Ukuran / tinggi baris | Ketebalan | Pemakaian |
 |------|----------------------|-----------|-----------|
@@ -68,83 +80,89 @@ Aturan: `primary` **tidak** dipakai sebagai teks kecil di atas `accent` (3,95 : 
 | H3 | 15 / 22 px | 600 | Sub-judul |
 | Body | 14 / 22 px | 400 | Teks isi |
 | Small | 13 / 20 px | 400–500 | Keterangan, label |
-| Caption | 12 / 16 px | 500 | Badge, label kecil |
+| Caption | 12 / 16 px | 500–600 | Badge, label kecil, judul grup menu (huruf besar, berjarak) |
 
 ## 4. Jarak, radius, bayangan
 
 - **Grid jarak:** kelipatan 4 px (4, 8, 12, 16, 20, 24, 32, 40, 48).
-- **Radius:** 8 px (input, tombol), 12 px (kartu kecil, badge besar), 16 px (kartu, modal), penuh (pil, avatar).
-- **Bayangan:** `card` = `0 1px 2px rgba(28,25,23,.04), 0 1px 3px rgba(28,25,23,.06)`; `pop` = `0 12px 32px rgba(127,29,29,.14)` untuk modal, menu, toast.
-- **Garis:** 1 px `line`; kartu selalu bergaris tipis agar terbaca di atas latar `soft`.
+- **Radius:** 8 px (input, tombol), 12 px (ubin, kotak info), 16 px (kartu, modal, area lepas file), penuh (pil, badge, avatar).
+- **Bayangan:** `card` = `0 1px 2px rgb(10 10 10 / .05), 0 1px 3px rgb(10 10 10 / .06)`; `pop` = `0 18px 44px rgb(10 10 10 / .22)` untuk modal, batang aksi massal, toast.
+- **Pendar (`glow`):** `0 0 0 1px rgb(198 255 0 / .5), 0 0 22px rgb(198 255 0 / .45)` — hanya untuk logo dan hover kartu sorotan. Pendar adalah bumbu, bukan gaya umum.
+- **Garis:** kartu putih selalu bergaris tipis `line` agar terbaca di atas latar `soft`. Elemen berisi neon selalu bergaris `ink`.
 
 ## 5. Tata letak dan responsif
 
 | Breakpoint | Lebar | Perilaku |
 |------------|-------|----------|
-| Mobile | < 768 px | Top bar + menu laci; kartu statistik 2 kolom; daftar berbentuk kartu ringkas; aksi massal menempel di bawah |
-| Tablet | 768–1023 px | Top bar + menu laci; kartu statistik 3–4 kolom; tabel penuh |
-| Desktop | ≥ 1024 px | Sidebar tetap 256 px; konten maksimum 1200 px |
+| Mobile | < 768 px | Top bar hitam + menu laci; kartu statistik 2 kolom; baris akun membungkus (ikon sebaris username, tombol aksi di bawahnya); aksi massal menempel di bawah |
+| Tablet | 768–1023 px | Top bar hitam + menu laci; kartu statistik 4 kolom; filter daftar 3 kolom di bawah kolom cari |
+| Desktop | ≥ 1024 px | Sidebar hitam tetap 256 px; konten maksimum 1200 px |
 
-- Area sentuh minimum 40 × 40 px.
-- Tidak boleh ada scroll horizontal pada tingkat halaman.
+- Area sentuh minimum 40 × 40 px (36 px pada menu sidebar desktop, yang dioperasikan dengan penunjuk).
+- Tidak boleh ada gulir horizontal pada tingkat halaman; tabel lebar bergulir di dalam kartunya sendiri.
+- Sidebar muat tanpa bergulir pada tinggi layar 768 px; bila lebih pendek, daftar menu bergulir dan menu aktif selalu dibawa ke area terlihat.
 
 ## 6. Komponen
 
 | Komponen | Varian / keadaan |
 |----------|------------------|
-| **Button** | `primary` (merah, teks putih), `secondary` (putih, garis, teks merah), `ghost` (transparan, teks netral), `danger` (sama dengan primary, khusus aksi merusak, selalu disertai konfirmasi); ukuran `sm`/`md`; keadaan hover, fokus, nonaktif, memuat |
-| **IconButton** | Persegi 36–40 px dengan `aria-label`; keadaan aktif (mis. favorit terisi) |
-| **Card** | Latar putih, garis `line`, radius 16 px, padding 20–24 px |
-| **StatCard** | Ikon berlatar `accent`, label, angka display, keterangan; varian `highlight` untuk angka yang perlu ditindak |
-| **Badge** | `accent` (latar accent, teks accent-ink), `outline` (garis, teks muted), `solid` (merah, teks putih) |
-| **Input / Select / Search** | Tinggi 40 px, garis `line-strong`, fokus cincin merah |
-| **Checkbox** | Kotak 18 px, tercentang merah; keadaan *indeterminate* untuk pilih sebagian |
-| **Tabs / Segmented** | Pil; aktif = latar `accent`, teks `accent-ink` |
-| **AccountList** | Baris: kotak centang, avatar inisial, `@username`, tanggal, badge relasi, aksi (favorit, whitelist, buka profil) |
-| **BulkBar** | Muncul saat ada pilihan; jumlah terpilih + aksi massal |
+| **Button** | `primary` (isi neon, teks dan garis hitam; hover bertukar menjadi hitam dengan teks neon), `secondary` (putih bergaris hitam; hover hitam), `ghost` (transparan; hover abu), `danger` (isi pink bergaris hitam, selalu disertai dialog konfirmasi), `dark` (hitam, teks neon); ukuran `sm`/`md`; keadaan hover, fokus, nonaktif (opasitas 45%), memuat |
+| **IconButton** | Persegi 36–40 px dengan `aria-label`; keadaan aktif (`aria-pressed`, ikon terisi, mis. favorit) |
+| **Card** | `light`: putih, garis `line`, radius 16 px, padding 20–24 px. `dark`: hitam, teks `ash`, judul putih — untuk grafik dan "Tentang" |
+| **StatCard** | Label, angka display, keterangan, ikon neon di atas kotak hitam. Varian `highlight`: kartu hitam dengan angka neon untuk angka yang perlu ditindak ("Tidak follow back") |
+| **Badge** | `neon` (isi neon), `dark` (hitam, teks neon), `cyan`, `pink` (isi bergaris hitam), `soft` (abu lembut), `outline` (garis, teks `muted`) |
+| **Avatar** | Inisial neon di atas lingkaran hitam |
+| **Input / Select / Search** | Tinggi 40 px, garis `line-strong`, latar putih |
+| **Checkbox** (`.ez-check`) | Kotak 18 px; tercentang = hitam dengan centang neon; *indeterminate* = hitam dengan garis neon |
+| **Tabs / Segmented** | Wadah pil putih; pilihan aktif = hitam dengan teks neon; jumlah ditampilkan di samping label |
+| **AccountList** | Baris: kotak centang, avatar inisial, `@username`, tanggal, badge relasi dan status, aksi (favorit, whitelist, buka profil). Baris terpilih berlatar `neon-soft` |
+| **BulkBar** | Batang hitam melayang di bawah; jumlah terpilih berwarna neon; aksi utama berisi neon |
 | **Pagination** | Sebelumnya/berikutnya, posisi halaman, ukuran halaman |
-| **Modal / ConfirmDialog** | Tirai gelap lembut, kartu putih, fokus terperangkap, `Esc` menutup |
-| **Toast** | Pojok bawah; menghilang otomatis; `role="status"` |
-| **DropZone** | Garis putus-putus; keadaan diam, seret-di-atas, memproses |
-| **ProgressBar** | Trek `accent`, isi `primary` |
-| **EmptyState** | Ikon berlatar accent, judul, penjelasan, satu aksi utama |
-| **DataUnavailable** | Varian EmptyState untuk data yang memang tidak ada di ekspor |
-| **Skeleton** | Blok `accent` berdenyut lembut saat memuat |
-| **LineChart** | SVG; lihat bagian 8 |
+| **Modal / ConfirmDialog** | Tirai hitam 70%, kartu putih, fokus terperangkap, `Esc` menutup, fokus kembali ke pemicu |
+| **Toast** | Hitam dengan titik neon berpendar, pojok bawah; menghilang otomatis; `role="status"` |
+| **DropZone** | Garis putus-putus `line-strong`; saat file diseret di atasnya: garis hitam dan latar `neon-soft` |
+| **ProgressBar** | Trek `line` dengan isi neon bergaris hitam; di atas hitam: trek `coal-line`, isi neon polos. Nol persen tampil sebagai trek kosong |
+| **Note** | Kotak keterangan: `soft` (netral), `neon` (privasi/batasan data), `pink` (peringatan) |
+| **EmptyState** | Ikon neon di atas kotak hitam, judul, penjelasan, satu aksi utama; varian bergaris putus-putus untuk "memang tidak ada hasil" |
+| **DataUnavailable** | Varian EmptyState untuk data yang memang tidak ada di ekspor — tidak pernah diganti angka nol |
+| **Skeleton** | Blok abu berdenyut lembut saat memuat |
+| **LineChart** | SVG di atas kartu hitam; lihat bagian 8 |
 
-Avatar akun adalah **inisial** di atas latar `accent`. Aplikasi tidak pernah memuat foto profil dari Instagram.
+Avatar akun adalah **inisial**. Aplikasi tidak pernah memuat foto profil dari Instagram.
 
 ## 7. Ikon dan logo
 
-- **Ikon:** Lucide, goresan 2 px (1,75 px pada ukuran kecil), ukuran 16/18/20 px.
-- **Logo:** konsep *user-minus* — siluet pengguna dengan tanda minus, warna putih di atas kotak merah `primary` ber-radius. Wordmark "EZ" tebal berwarna `ink` diikuti "Unfollow" berwarna `primary`.
-- **Favicon:** tanda logo yang sama dalam SVG (`public/favicon.svg`).
+- **Ikon:** Lucide, goresan 2 px, ukuran 15–18 px di dalam tombol dan 24–28 px pada keadaan kosong.
+- **Logo:** konsep *user-minus* — siluet pengguna dengan tanda minus, hitam di atas kotak neon ber-radius dengan pendar halus. Wordmark "EZ" putih diikuti "Unfollow" berwarna neon; selalu tampil di atas hitam.
+- **Favicon:** kotak hitam ber-radius dengan tanda *user-minus* neon (`public/favicon.svg`); `theme-color` peramban `#0A0A0A`.
 
 ## 8. Grafik
 
-- Dua seri: **Followers** (garis utuh `primary`, titik bulat) dan **Following** (garis putus-putus `ink`, titik persegi). Perbedaan tidak hanya mengandalkan warna.
-- Garis bantu horizontal tipis `line`; label sumbu `muted` 12 px.
-- Tooltip saat hover/fokus menampilkan tanggal dan kedua nilai.
+- Kanvas hitam. Dua seri: **Followers** (garis utuh `neon`, titik bulat) dan **Following** (garis putus-putus `cyan`, titik persegi). Perbedaan tidak hanya mengandalkan warna — bentuk garis dan titiknya berbeda.
+- Garis bantu horizontal tipis `coal-line`; label sumbu `ash` 12 px.
+- Tooltip saat hover/fokus menampilkan tanggal dan kedua nilai; setiap titik dapat difokus dengan keyboard dan punya label lengkap.
 - Satu snapshot → titik tunggal dengan keterangan "impor lagi nanti untuk melihat perubahan".
-- Tabel data tersedia sebagai alternatif yang mudah diakses.
+- Tabel data tersedia sebagai alternatif ("Lihat sebagai tabel").
 
 ## 9. Gerak
 
 - Durasi 150–220 ms, easing `cubic-bezier(.2,.8,.2,1)`.
-- Dipakai untuk: transisi halaman (fade + geser 4 px), modal, laci navigasi, toast, isi progres.
+- Dipakai untuk: transisi halaman (fade + geser 4 px), modal, laci navigasi, toast, batang aksi massal, isi progres, pertukaran warna tombol.
 - `prefers-reduced-motion: reduce` mematikan seluruh animasi.
 
 ## 10. Aksesibilitas
 
-- Seluruh aksi dapat dijalankan dengan keyboard; cincin fokus merah 2 px selalu terlihat.
-- Landmark semantik (`header`, `nav`, `main`), satu `h1` per halaman.
-- Tombol ikon memiliki `aria-label`; status penting diumumkan lewat `role="status"`.
-- Informasi tidak disampaikan hanya dengan warna.
+- Seluruh aksi dapat dijalankan dengan keyboard. Cincin fokus dua nada — garis hitam 2 px ditambah bayangan neon 4 px — sehingga terlihat di atas putih, hitam, maupun neon.
+- Tautan "Lewati ke konten utama" adalah perhentian Tab pertama.
+- Landmark semantik (`aside`, `nav`, `main`, `footer`), satu `h1` per halaman, judul dokumen berganti per halaman.
+- Tab memakai pola `tablist` (panah kiri/kanan, Home, End); pilihan tunggal memakai `radiogroup`.
+- Tombol ikon memiliki `aria-label` yang menyebut akunnya; status penting diumumkan lewat `role="status"`.
+- Informasi tidak disampaikan hanya dengan warna: badge selalu berteks, seri grafik berbeda bentuk.
 
 ## 11. Suara dan bahasa
 
 - **Indonesia:** santai tapi rapi, memakai "kamu". Contoh: "Belum ada data. Impor file ekspor Instagram-mu untuk mulai."
 - **English:** clear and friendly. Example: "No data yet. Import your Instagram export to get started."
 - Istilah yang sudah lazim tetap dipakai apa adanya: *followers*, *following*, *follow back*, *unfollow*, *mute*.
-- Tombol memakai kata kerja: "Impor data", "Tandai sudah ditinjau", "Buka profil".
+- Tombol memakai kata kerja: "Impor data", "Tandai Sudah Ditinjau", "Buka Profil Instagram".
 - Tidak menjanjikan hal yang tidak dilakukan aplikasi. Selalu jelas bahwa tindakan di Instagram dilakukan pengguna sendiri.

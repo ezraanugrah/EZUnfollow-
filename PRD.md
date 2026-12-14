@@ -51,7 +51,7 @@ EZUnfollow tidak memasang analitik. Keberhasilan diukur lewat tes otomatis dan t
 1. **Lokal lebih dulu.** File dibaca, diurai, dan disimpan di perangkat (IndexedDB).
 2. **Manusia yang memutuskan.** Aplikasi menyusun analisis dan antrean; tindakan di Instagram dilakukan pengguna sendiri.
 3. **Jujur terhadap data.** Tidak ada skor interaksi karangan. Ketiadaan data tidak dianggap bukti bahwa sebuah akun tidak pernah berinteraksi.
-4. **Rapi dan tenang.** Antarmuka merah-putih yang minimalis, tanpa iklan, mudah dibaca.
+4. **Rapi dan tegas.** Antarmuka hitam-putih dengan aksen neon yang minimalis, tanpa iklan, mudah dibaca.
 
 ## 7. Ruang lingkup fitur
 

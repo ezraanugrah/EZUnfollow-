@@ -32,6 +32,7 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 
 | Status | Pekerjaan |
 |--------|-----------|
+| ✅ | Tema hitam-putih-neon (lihat `DESIGN_SYSTEM.md`) |
 | ✅ | Kerangka aplikasi: sidebar, top bar, laci mobile, logo user-minus |
 | ✅ | Dashboard dan grafik perubahan |
 | ✅ | Import Data: drag and drop, pratinjau, panduan Meta Accounts Center |
@@ -69,6 +70,7 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 
 | Gagasan | Manfaat |
 |---------|---------|
+| 💡 Mode Unfollow Cepat | Antrean terpandu: profil dibuka satu per satu di tab Instagram yang sama, pengguna mengetuk Unfollow sendiri, lalu lanjut otomatis ke akun berikutnya |
 | 💡 PWA / mode offline penuh | Bisa dipasang di layar utama, jalan tanpa internet |
 | 💡 Pulihkan dari cadangan JSON | Pindah perangkat tanpa kehilangan riwayat |
 | 💡 Parsing di Web Worker | Antarmuka tetap responsif untuk ekspor sangat besar |
