@@ -16,6 +16,7 @@ Tanpa login Instagram. Tanpa password. Tanpa server. Data tidak pernah meninggal
 | **Import Data** | Seret file ZIP/JSON/HTML dari "Download your information"; pratinjau dulu, baru simpan |
 | **Followers · Following · Not Following Back · Mutual Followers** | Cari, filter, urutkan, pilih banyak, favorit, whitelist, ekspor CSV/JSON |
 | **Cleanup Manager** | Rekomendasi beralasan → antrean review → buka profil → tandai setelah kamu unfollow sendiri → diverifikasi oleh impor berikutnya |
+| **Mode Unfollow Cepat** | Satu tombol memasukkan semua yang tidak follow back ke antrean, lalu memandu satu akun per layar: profil dibuka untukmu, kamu unfollow di Instagram, tandai, dan profil berikutnya langsung terbuka |
 | **Interaction Analyzer** | Akun yang paling sering dan paling jarang kamu like/komentari, per periode — atau "Data Tidak Tersedia" bila ekspor tidak memuatnya |
 | **Feed Manager** | Daftar Pertahankan / Mute / Unfollow / Favorit plus panduan merapikan beranda |
 | **History** | Snapshot setiap impor, perbandingan dua snapshot, grafik pertumbuhan, log aktivitas |
@@ -40,6 +41,16 @@ Alasannya sederhana: Instagram tidak menyediakan API resmi untuk mengambil dafta
 6. Setelah Instagram memberi tahu file siap, unduh ZIP-nya dan seret ke halaman Import Data. Tidak perlu diekstrak.
 
 Belum punya file? Halaman Import Data menyediakan ZIP contoh sintetis dan tombol "Coba dengan data contoh".
+
+## Membersihkan yang tidak follow back
+
+1. Impor ZIP-nya, lalu buka **Not Following Back** → **Mode Unfollow Cepat**.
+2. Tekan **Masukkan semua akun & mulai**. Favorit, whitelist, dan daftar "Pertahankan" tidak ikut.
+3. Untuk tiap akun: **Buka Profil Instagram** → ketuk Following → Unfollow di Instagram → kembali ke EZUnfollow → **Sudah di-unfollow**. Profil akun berikutnya langsung terbuka.
+4. Ragu? **Lewati** atau **Pertahankan**. Salah tekan? **Urungkan**.
+5. Minta ekspor baru beberapa waktu kemudian dan impor lagi: riwayat cleanup menandai mana yang sudah terverifikasi hilang dari following.
+
+Setiap profil dibuka di tab baru yang terisolasi (`noopener noreferrer`), jadi Instagram tidak tahu kamu datang dari EZUnfollow dan tidak bisa menyentuh tab aplikasi. Instagram dapat membatasi sementara akun yang unfollow terlalu banyak dalam waktu singkat dan tidak mengumumkan batasnya — kerjakan bertahap.
 
 ## Privasi dan keamanan
 
@@ -86,7 +97,7 @@ Buka alamat yang dicetak Vite (bawaan `http://localhost:5173`).
 |---------|--------|---------|
 | Unit | `tests/unit/` | Username, tanggal, deteksi file, parser JSON/HTML, ZIP aman, importer, analisis, interaksi, ekspor, data contoh, IndexedDB, paritas kamus |
 | Integrasi | `tests/integration/` | App Store + IndexedDB tiruan, dan aplikasi utuh di jsdom: impor, daftar, cleanup, riwayat, pengaturan |
-| End-to-end | `tests/e2e/` | Impor ZIP/JSON/HTML dan seret-lepas, daftar dan ekspor, cleanup sampai verifikasi, Feed Manager, History, Settings, privasi jaringan, keyboard, responsif desktop/tablet/mobile |
+| End-to-end | `tests/e2e/` | Impor ZIP/JSON/HTML dan seret-lepas, daftar dan ekspor, cleanup sampai verifikasi, Mode Unfollow Cepat, Feed Manager, History, Settings, privasi jaringan, keyboard, responsif desktop/tablet/mobile |
 
 Tes e2e membutuhkan browser Playwright:
 

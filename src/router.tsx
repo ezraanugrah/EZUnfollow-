@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react';
 
-/** Sebelas path statis aplikasi. Lihat ARCHITECTURE.md bagian 8. */
+/** Path statis aplikasi: sebelas halaman menu plus sub-halaman Mode Unfollow Cepat. Lihat ARCHITECTURE.md bagian 8. */
 export const ROUTE_PATHS = [
   '/',
   '/import',
@@ -21,6 +21,7 @@ export const ROUTE_PATHS = [
   '/mutual',
   '/interactions',
   '/cleanup',
+  '/cleanup/quick',
   '/feed',
   '/history',
   '/settings',

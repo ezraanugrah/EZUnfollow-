@@ -93,8 +93,13 @@ Navigasi: Dashboard · Import Data · Followers · Following · Not Following Ba
 - **Antrean review** dengan aksi: Buka Profil Instagram, Tandai Sudah Ditinjau, Tandai Sudah Di-unfollow (dengan dialog konfirmasi), Pertahankan.
 - **Riwayat cleanup** dan **progres** (sudah diproses / total antrean).
 - Verifikasi pasif: bila impor berikutnya menunjukkan akun sudah tidak ada di following, riwayat ditandai "terverifikasi".
+- **Mode Unfollow Cepat** (`/cleanup/quick`) untuk menghabiskan antrean panjang:
+  - Satu tombol memasukkan semua akun yang tidak follow back ke antrean — kecuali favorit, whitelist, daftar "Pertahankan", dan akun yang sudah ada di antrean atau riwayat.
+  - Satu akun per layar: Buka Profil Instagram → pengguna unfollow sendiri di Instagram → **Sudah di-unfollow** → profil akun berikutnya dibuka otomatis di tab baru (bisa dimatikan).
+  - Lewati, Pertahankan, dan Urungkan untuk tindakan terakhir; progres sesi; layar selesai.
+  - Sebelum sesi dimulai, pengguna diberi tahu bahwa di mode ini tidak ada dialog konfirmasi per akun dan bahwa Instagram dapat membatasi akun yang unfollow terlalu cepat.
 
-**Kriteria terima:** status "sudah di-unfollow" tidak pernah muncul tanpa konfirmasi eksplisit pengguna; akun terlindungi tidak pernah masuk rekomendasi.
+**Kriteria terima:** status "sudah di-unfollow" tidak pernah muncul tanpa konfirmasi eksplisit pengguna; akun terlindungi tidak pernah masuk rekomendasi. Di Mode Unfollow Cepat, konfirmasi eksplisit itu berupa satu tekanan tombol per akun yang baru aktif setelah profil akun tersebut dibuka; aplikasi tidak pernah menandai, apalagi meng-unfollow, dengan sendirinya.
 
 ### 7.5 Interaction Analyzer
 - Akun yang sering kamu like dan sering kamu komentari.

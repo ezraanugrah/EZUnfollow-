@@ -35,7 +35,7 @@ EZUnfollow adalah **Single Page Application murni sisi klien**. Tidak ada backen
    Hosting statis (Vercel)                       instagram.com (manual)
 ```
 
-Satu-satunya hubungan dengan Instagram adalah **tautan profil biasa** yang dibuka pengguna di tab baru. Aplikasi tidak pernah memanggil Instagram.
+Satu-satunya hubungan dengan Instagram adalah **tautan profil biasa** yang dibuka pengguna di tab baru. Aplikasi tidak pernah memanggil Instagram. Di Mode Unfollow Cepat, profil akun berikutnya dibuka dengan `window.open(url, '_blank', 'noopener,noreferrer')` langsung dari klik pengguna — tetap navigasi biasa di tab terpisah, tanpa opener dan tanpa referrer; karena itu tab lama tidak bisa dipakai ulang.
 
 ## 2. Tumpukan teknologi
 
@@ -82,6 +82,7 @@ EZUnfollow/
 │   │   ├── analysis.ts          relasi, perbandingan, rekomendasi
 │   │   ├── interactions.ts      agregasi interaksi per periode
 │   │   ├── export.ts            CSV/JSON + unduhan
+│   │   ├── quick.ts             Mode Unfollow Cepat: kandidat, urutan sesi, buka profil
 │   │   ├── db.ts                IndexedDB
 │   │   └── demo.ts              data contoh sintetis
 │   ├── i18n/                    kamus ID/EN + provider
@@ -258,7 +259,7 @@ Batas impor (lihat `src/lib/limits.ts`):
 
 ## 8. Routing
 
-Router ringan berbasis History API (`pushState` + `popstate`) memetakan sebelas path statis ke halaman. Vercel diberi aturan *rewrite* ke `index.html` agar tautan langsung tetap berfungsi.
+Router ringan berbasis History API (`pushState` + `popstate`) memetakan dua belas path statis ke halaman: sebelas halaman menu dan satu sub-halaman (`/cleanup/quick`), yang tetap menyalakan menu induknya. Vercel diberi aturan *rewrite* ke `index.html` agar tautan langsung tetap berfungsi.
 
 | Path | Halaman |
 |------|---------|
@@ -270,6 +271,7 @@ Router ringan berbasis History API (`pushState` + `popstate`) memetakan sebelas 
 | `/mutual` | Mutual Followers |
 | `/interactions` | Interaction Analyzer |
 | `/cleanup` | Cleanup Manager |
+| `/cleanup/quick` | Mode Unfollow Cepat |
 | `/feed` | Feed Manager |
 | `/history` | History |
 | `/settings` | Settings |
@@ -284,7 +286,7 @@ Kamus bertipe di `src/i18n/id.ts` (sumber kebenaran) dan `src/i18n/en.ts`. Tipe 
 |---------|------|---------|
 | Unit | Vitest | Normalisasi, parser JSON/HTML, ZIP aman, analisis, perbandingan, interaksi, ekspor CSV/JSON, kamus |
 | Integrasi | Vitest + Testing Library + fake-indexeddb | Impor → store → IndexedDB, favorit/whitelist, alur cleanup, daftar (cari/filter/urut/pilih), hapus data |
-| End-to-end | Playwright (Chromium; WebKit untuk impor dan responsif) pada build produksi | Impor ZIP/JSON/HTML, drag and drop, daftar, cleanup, feed, riwayat, ekspor, pengaturan, privasi jaringan (CSP), keyboard |
+| End-to-end | Playwright (Chromium; WebKit untuk impor dan responsif) pada build produksi | Impor ZIP/JSON/HTML, drag and drop, daftar, cleanup, Mode Unfollow Cepat (tab profil tanpa opener/referrer), feed, riwayat, ekspor, pengaturan, privasi jaringan (CSP), keyboard |
 | Responsif | Playwright (viewport desktop/tablet/mobile) | Tidak ada overflow horizontal, navigasi berfungsi di tiap ukuran |
 | Build | `tsc` + `vite build` | Build produksi tanpa galat |
 

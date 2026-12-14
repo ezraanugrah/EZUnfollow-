@@ -1,5 +1,7 @@
+import { Zap } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { AccountList, type RelationFilter } from '../components/AccountList';
-import { NoData, PageHeader } from '../components/PageParts';
+import { LinkButton, NoData, PageHeader } from '../components/PageParts';
 import { useI18n } from '../i18n';
 import { useAppStore } from '../store/AppStore';
 import type { AccountEntry } from '../types';
@@ -12,13 +14,15 @@ interface ListPageProps {
   dateLabel: string;
   emptyBody: string;
   relationOptions?: readonly RelationFilter[];
+  /** Aksi di kepala halaman; hanya tampil bila sudah ada data. */
+  actions?: ReactNode;
 }
 
-function ListPage({ title, subtitle, ...list }: ListPageProps) {
+function ListPage({ title, subtitle, actions, ...list }: ListPageProps) {
   const { latest } = useAppStore();
   return (
     <>
-      <PageHeader title={title} subtitle={subtitle} />
+      <PageHeader title={title} subtitle={subtitle} actions={latest ? actions : undefined} />
       {latest ? <AccountList {...list} /> : <NoData />}
     </>
   );
@@ -70,6 +74,13 @@ export function NotFollowingBackPage() {
       exportName="not-following-back"
       dateLabel={t.lists.dateFollowing}
       emptyBody={t.lists.emptyNotFollowingBack}
+      actions={
+        relations.notFollowingBack.length > 0 ? (
+          <LinkButton to="/cleanup/quick" variant="primary" icon={<Zap size={16} aria-hidden="true" />}>
+            {t.quick.entry}
+          </LinkButton>
+        ) : undefined
+      }
     />
   );
 }

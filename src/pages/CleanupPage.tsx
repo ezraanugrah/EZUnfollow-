@@ -1,7 +1,7 @@
-import { BadgeCheck, Hourglass, ListChecks, ListPlus, Shield, Sparkles, TriangleAlert, Undo2, X } from 'lucide-react';
+import { BadgeCheck, Hourglass, ListChecks, ListPlus, Shield, Sparkles, TriangleAlert, Undo2, X, Zap } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { AccountItem, CleanupBadge, ListCard, ProtectButtons } from '../components/AccountRowParts';
-import { NoData, PageHeader } from '../components/PageParts';
+import { LinkButton, NoData, PageHeader } from '../components/PageParts';
 import { Badge, type BadgeTone } from '../components/ui/Badge';
 import { Button, IconButton, ProfileLink } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -14,6 +14,7 @@ import { Segmented } from '../components/ui/Segmented';
 import { useToast } from '../components/ui/Toast';
 import { useI18n } from '../i18n';
 import type { RecommendationReason } from '../lib/analysis';
+import { pendingQueue } from '../lib/quick';
 import { useAppStore } from '../store/AppStore';
 import { verifyUnfollow } from '../store/selectors';
 
@@ -46,13 +47,7 @@ export function CleanupPage() {
         .sort((a, b) => b.reasons.length - a.reasons.length || a.username.localeCompare(b.username)),
     [recommendations],
   );
-  const queue = useMemo(
-    () =>
-      Array.from(cleanup.values())
-        .filter((item) => item.status !== 'unfollowed')
-        .sort((a, b) => a.addedAt - b.addedAt || a.username.localeCompare(b.username)),
-    [cleanup],
-  );
+  const queue = useMemo(() => pendingQueue(cleanup), [cleanup]);
   const history = useMemo(
     () =>
       Array.from(cleanup.values())
@@ -116,7 +111,15 @@ export function CleanupPage() {
 
   return (
     <>
-      <PageHeader title={t.cleanup.title} subtitle={t.cleanup.subtitle} />
+      <PageHeader
+        title={t.cleanup.title}
+        subtitle={t.cleanup.subtitle}
+        actions={
+          <LinkButton to="/cleanup/quick" variant="primary" icon={<Zap size={16} aria-hidden="true" />}>
+            {t.quick.entry}
+          </LinkButton>
+        }
+      />
 
       <Card aria-labelledby="cleanup-progress-title">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
