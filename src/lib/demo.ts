@@ -97,8 +97,7 @@ export function buildDemoData(now: number = Date.now()): DemoData {
   const lostRecently = pool.slice(410, 416);
   const lostEarlier = pool.slice(416, 420);
   const middle = rewind(latestFollowers, latestFollowing, 30, lostRecently);
-  const oldest = rewind(middle.followers, middle.following, 60, lostEarlier);
-  oldest.createdAt = now - 90 * DAY_MS;
+  const oldest = rewind(middle.followers, middle.following, 90, lostEarlier);
 
   // Interaksi: sebagian akun sering, sebagian jarang, sisanya tidak tercatat sama sekali.
   const events: InteractionEvent[] = [];
