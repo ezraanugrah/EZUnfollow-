@@ -1,0 +1,114 @@
+{
+  "relationships_followers": [
+    {
+      "title": "",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "javascript:alert(1)",
+          "value": "<img src=x onerror=alert(1)>",
+          "timestamp": 1790841600
+        }
+      ]
+    },
+    {
+      "title": "=HYPERLINK(\"http://evil.example\",\"klik\")",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "javascript:alert(1)",
+          "value": "=HYPERLINK(\"http://evil.example\",\"klik\")",
+          "timestamp": 1790755200
+        }
+      ]
+    },
+    {
+      "title": "",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "javascript:alert(1)",
+          "value": "+cmd|' /C calc'!A0",
+          "timestamp": 1790668800
+        }
+      ]
+    },
+    {
+      "title": "-2+3+cmd",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "javascript:alert(1)",
+          "value": "-2+3+cmd",
+          "timestamp": 1790582400
+        }
+      ]
+    },
+    {
+      "title": "",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "javascript:alert(1)",
+          "value": "@SUM(1+1)*cmd",
+          "timestamp": 1790496000
+        }
+      ]
+    },
+    {
+      "title": "javascript:alert(1)",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "javascript:alert(1)",
+          "value": "javascript:alert(1)",
+          "timestamp": 1790409600
+        }
+      ]
+    },
+    {
+      "title": "",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "javascript:alert(1)",
+          "value": "<script>alert(1)</script>",
+          "timestamp": 1790323200
+        }
+      ]
+    },
+    {
+      "title": "../../etc/passwd",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "javascript:alert(1)",
+          "value": "../../etc/passwd",
+          "timestamp": 1790236800
+        }
+      ]
+    },
+    {
+      "title": "",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/ezfx_legit.one",
+          "value": "ezfx_legit.one",
+          "timestamp": 1789977600
+        }
+      ]
+    },
+    {
+      "title": "",
+      "media_list_data": [],
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/ezfx_legit_two",
+          "value": "ezfx_legit_two",
+          "timestamp": 1789891200
+        }
+      ]
+    }
+  ]
+}

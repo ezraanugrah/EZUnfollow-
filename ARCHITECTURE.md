@@ -87,9 +87,11 @@ EZUnfollow/
 │   ├── i18n/                    kamus ID/EN + provider
 │   ├── store/                   App Store (state + aksi)
 │   ├── components/              komponen UI bersama
-│   └── pages/                   satu file per halaman
+│   └── pages/                   halaman (empat daftar akun berbagi satu file)
+├── playwright.config.ts         e2e terhadap build produksi
 └── tests/
-    ├── fixtures/                ekspor sintetis (ZIP/JSON/HTML)
+    ├── fixtures/                ekspor sintetis (ZIP/JSON/HTML) + manifest
+    ├── helpers/                 pembaca fixture, reset IndexedDB tiruan
     ├── unit/                    logika murni
     ├── integration/             store + komponen + IndexedDB tiruan
     └── e2e/                     Playwright (alur nyata + responsif)
@@ -282,7 +284,7 @@ Kamus bertipe di `src/i18n/id.ts` (sumber kebenaran) dan `src/i18n/en.ts`. Tipe 
 |---------|------|---------|
 | Unit | Vitest | Normalisasi, parser JSON/HTML, ZIP aman, analisis, perbandingan, interaksi, ekspor CSV/JSON, kamus |
 | Integrasi | Vitest + Testing Library + fake-indexeddb | Impor → store → IndexedDB, favorit/whitelist, alur cleanup, daftar (cari/filter/urut/pilih), hapus data |
-| End-to-end | Playwright (Chrome) pada build produksi | Impor ZIP/JSON/HTML, drag and drop, daftar, cleanup, feed, riwayat, ekspor, pengaturan, privasi jaringan |
+| End-to-end | Playwright (Chromium; WebKit untuk impor dan responsif) pada build produksi | Impor ZIP/JSON/HTML, drag and drop, daftar, cleanup, feed, riwayat, ekspor, pengaturan, privasi jaringan (CSP), keyboard |
 | Responsif | Playwright (viewport desktop/tablet/mobile) | Tidak ada overflow horizontal, navigasi berfungsi di tiap ukuran |
 | Build | `tsc` + `vite build` | Build produksi tanpa galat |
 

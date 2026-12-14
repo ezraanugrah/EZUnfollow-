@@ -1,0 +1,99 @@
+{
+  "comments_reels_comments": [
+    {
+      "media_list_data": [],
+      "string_map_data": {
+        "Comment": {
+          "value": "Keren banget!"
+        },
+        "Media Owner": {
+          "value": "ezfx_alya.kopi"
+        },
+        "Time": {
+          "timestamp": 1793331120
+        }
+      }
+    },
+    {
+      "media_list_data": [],
+      "string_map_data": {
+        "Comment": {
+          "value": "Terima kasih ya!"
+        },
+        "Time": {
+          "timestamp": 1793952000
+        }
+      }
+    },
+    {
+      "media_list_data": [],
+      "string_map_data": {
+        "Comment": {
+          "value": "Mantap"
+        },
+        "Media Owner": {
+          "value": "ezfx_bima_kopi"
+        },
+        "Time": {
+          "timestamp": 1792715460
+        }
+      }
+    },
+    {
+      "media_list_data": [],
+      "string_map_data": {
+        "Comment": {
+          "value": "Wah, di mana ini?"
+        },
+        "Media Owner": {
+          "value": "ezfx_citra.kopi"
+        },
+        "Time": {
+          "timestamp": 1792099800
+        }
+      }
+    },
+    {
+      "media_list_data": [],
+      "string_map_data": {
+        "Comment": {
+          "value": "Suka sekali"
+        },
+        "Media Owner": {
+          "value": "ezfx_bima_kopi"
+        },
+        "Time": {
+          "timestamp": 1791660000
+        }
+      }
+    },
+    {
+      "media_list_data": [],
+      "string_map_data": {
+        "Comment": {
+          "value": "Semangat terus ya"
+        },
+        "Media Owner": {
+          "value": "ezfx_dimas_kopi"
+        },
+        "Time": {
+          "timestamp": 1791484140
+        }
+      }
+    },
+    {
+      "media_list_data": [],
+      "string_map_data": {
+        "Comment": {
+          "value": "Bagus!"
+        },
+        "Media Owner": {
+          "value": "ezfx_alya_lab"
+        },
+        "Time": {
+          "timestamp": 1780350120
+        }
+      }
+    }
+  ]
+}
