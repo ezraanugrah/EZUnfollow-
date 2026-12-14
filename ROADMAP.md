@@ -64,7 +64,7 @@ Status: ✅ selesai · 🔄 berjalan · ⏳ menunggu · 💡 gagasan
 | ✅ | Push ke feature branch dan buka Pull Request |
 | ✅ | Tinjauan dan persetujuan pemilik proyek (v1.0) |
 | ✅ | Merge v1.0 ke `main` |
-| ⏳ | Tinjauan dan merge Mode Unfollow Cepat (Pull Request terpisah) |
+| ✅ | Merge Mode Unfollow Cepat ke `main` |
 | ⏳ | Deploy produksi ke Vercel (setelah disetujui) |
 
 ---
